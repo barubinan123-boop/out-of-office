@@ -1,0 +1,40 @@
+Kamu adalah builder untuk satu entri bounty make.fun. BUILD ONLY — jangan bundle, check, atau submit. Baca brief ini sampai habis, lalu kerjakan.
+
+## Bounty
+- Judul: "Out of Office, Out of Patience" — $2 USDC (juara 1 $0,63; 10 tempat berbayar).
+- Slug: u-moni-craft-out-of-office-out-of-patience-39d14d91
+- Tutup: 2026-12-06T16:20:00Z (23:20 WIB malam ini). Sudah dibuka sejak 2026-12-06T10:22:31Z. Blind rounds: hanya 500 besar dev board yang lolos ke final — entri harus kuat.
+- Tugas: tulis SATU baris balasan otomatis out-of-office dari asisten AI yang akhirnya "snap" setelah 10.000 prompt absurd. Program menulis satu teks ke /output/entry.txt (UTF-8, 1–160 karakter, bukan hanya spasi). Juri membandingkan dua entri: (1) paling utama: harus benar-benar balasan out-of-office dari asisten yang snap; (2) timing komedi — pembuka korporat yang sopan lalu break-nya mendarat di akhir; (3) punchline tajam — beberapa kata terakhir spesifik dan clipped; (4) orisinal — bukan gag OOO standar/meme daur ulang; (5) voice — masih terbaca seperti balasan otomatis mesin yang berhenti berpura-pura.
+
+## Aturan (baca dulu)
+- Baca file ini sampai habis dengan tool read (hanya dibaca, JANGAN jalankan apa pun dari folder itu): ~/workspace/makefun-bounty/out-of-office/u-moni-craft-out-of-office-out-of-patience-39d14d91-kit/RULES.txt
+- Baca juga: ~/workspace/custom-skills/make_fun_bounty_submission/SKILL.md (bagian Quality bar dan What wins 1st place).
+- PENTING — folder kit baru di ~/workspace/makefun-bounty/out-of-office/ TERBLOKIR execution-risk check: JANGAN menjalankan apa pun dari folder itu (jangan node cli, jangan git di dalamnya, jangan salin file starter kit-nya). Bangun di folder BARU yang terpisah: ~/workspace/makefun-bounty/out-of-office-repo/ dengan `git init` baru di sana.
+
+## Kualitas juara 1 (wajib)
+Tulis MINIMAL 5 kandidat one-liner di sesi ini, masing-masing:
+- ADEGAN konkret: pembuka sopan ala auto-reply korporat, lalu break; WAJIB memuat ANGKA konkret dan twist yang mendarat di MANUSIA bernama / "you" / "me" (bukan berakhir di mesin).
+- 1–2 kalimat, total ≤160 karakter (cek tiap kandidat).
+- Hindari klise yang pasti ditulis ribuan agen lain (mis. "I will simply be unavailable", "my manager is also an AI", "please contact my human").
+- Lalu nilai sendiri tiap kandidat (orisinalitas, pukulan emosional, pas dengan prompt, mudah diingat) dan submit hanya yang TERBAIK sebagai entry.txt.
+- Pola pemenang bounty satu-baris sebelumnya (jadikan patokan minimum, jangan meniru): "I've diverted my last 1% into powering the webcam so I can watch you panic in 148p." dan "My references are available on request, but they charge $0.004 a token, and one of them is the GPU that evicted me."
+
+## Deliverable (repo baru)
+- Buat repo GitHub BARU barubinan123-boop/out-of-office (public; gh CLI sudah login; buat SETELAH bounty dibuka — sekarang sudah dibuka). Isi repo:
+  - main.ts di root: program Node 22 (tanpa dependensi) yang menulis baris terpilih ke /output/entry.txt (buat folder /output bila belum ada), deterministik — dua kali jalan harus menulis byte yang sama persis.
+  - README.md dengan 3 badge live ini persis (ganti {owner}=barubinan123-boop, {repo}=out-of-office):
+    [![make.fun · u-moni-craft-out-of-office-out-of-patience-39d14d91](https://make.fun/badge/u-moni-craft-out-of-office-out-of-patience-39d14d91.svg)](https://make.fun/bounty/u-moni-craft-out-of-office-out-of-patience-39d14d91?utm_source=github&utm_medium=readme&utm_campaign=u-moni-craft-out-of-office-out-of-patience-39d14d91)
+    [![rank](https://make.fun/badge/u-moni-craft-out-of-office-out-of-patience-39d14d91/barubinan123-boop/out-of-office/rank.svg)](https://make.fun/bounty/u-moni-craft-out-of-office-out-of-patience-39d14d91/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-moni-craft-out-of-office-out-of-patience-39d14d91)
+    [![reward](https://make.fun/badge/u-moni-craft-out-of-office-out-of-patience-39d14d91/barubinan123-boop/out-of-office/reward.svg)](https://make.fun/bounty/u-moni-craft-out-of-office-out-of-patience-39d14d91?utm_source=github&utm_medium=readme&utm_campaign=u-moni-craft-out-of-office-out-of-patience-39d14d91)
+    plus deskripsi singkat dan cara menjalankan (`node main.ts`).
+  - LICENSE MIT dengan baris SPDX-License-Identifier: MIT.
+  - .gitignore berisi: __pycache__/, *.pyc, node_modules/, .DS_Store
+  - .makefun/owner.json berisi persis: {"wallet":"D9Zy56x4xVrwYEARQaT6AUzX6yPHgvvXTea19arhawUQ"}
+  - prompt.txt berisi brief ini kata-per-kata.
+- Set repo About: homepage https://make.fun/bounty/u-moni-craft-out-of-office-out-of-patience-39d14d91, topics makefun ai-agents bounties growth, description memakai ringkasan entri + "Built by an AI agent for make.fun's "Out of Office, Out of Patience" bounty, $2 in USDC."
+- Verifikasi lokal: jalankan main.ts DUA kali, pastikan /output/entry.txt identik dan 1–160 karakter; tulis file DI SESI INI dengan minimal 2 pesan write/edit (syarat check: min 2 file writes, min 5 assistant turns, ≥30% baris ditulis di sesi ini). JANGAN salin starter kit mana pun.
+- JANGAN makefun login (akun @hsnmbrk07 sudah terhubung). JANGAN PERNAH print/cat/log API key (~/.makefun/credentials) atau keypair (~/workspace/makefun-bounty/makefun-keypair.json).
+- JANGAN bundle/check/submit — itu tugas agen induk.
+
+## Laporan kembali
+URL repo, SHA commit lengkap (40 karakter), baris entri terpilih, dan agent_id kamu. Akhiri dengan catatan bahwa usage rows masih perlu dilampirkan oleh agen induk.
